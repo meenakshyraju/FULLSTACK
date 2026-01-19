@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube</title>
+
+<style>
+:root{
+  --bg:#ffffff;
+  --text:#0f0f0f;
+  --nav:#ffffff;
+  --side:#ffffff;
+  --card:#f9f9f9;
+  --border:#e5e5e5;
+}
+body.dark{
+  --bg:#0f0f0f;
+  --text:#ffffff;
+  --nav:#202020;
+  --side:#202020;
+  --card:#181818;
+  --border:#303030;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Roboto,Arial,sans-serif;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  transition:0.2s;
+}
+
+.app{
+  display:flex;
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:220px;
+  background:var(--side);
+  border-right:1px solid var(--border);
+  padding:12px;
+}
+.sidebar p{
+  padding:10px;
+  border-radius:8px;
+  cursor:pointer;
+}
+.sidebar p:hover{
+  background:var(--card);
+}
+
+/* MAIN */
+.main{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+
+/* NAVBAR */
+.navbar{
+  height:56px;
+  background:var(--nav);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 16px;
+}
+.navbar h2{
+  color:red;
+  font-weight:600;
+}
+button{
+  background:none;
+  border:none;
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* GRID */
+.content{
+  flex:1;
+  padding:24px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:24px;
+}
+
+/* VIDEO */
+.video{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.thumb{
+  height:160px;
+  background:linear-gradient(135deg,#555,#222);
+  border-radius:12px;
+}
+.title{
+  font-size:15px;
+  font-weight:500;
+}
+.meta{
+  font-size:13px;
+  color:gray;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .sidebar{display:none;}
+  .content{padding:16px;}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <aside class="sidebar">
+    <p>🏠 Home</p>
+    <p>🔥 Explore</p>
+    <p>📺 Subscriptions</p>
+    <p>📚 Library</p>
+  </aside>
+
+  <div class="main">
+    <header class="navbar">
+      <h2>YouTube</h2>
+      <button id="toggle">🌙</button>
+    </header>
+
+    <section class="content" id="grid"></section>
+  </div>
+
+</div>
+
+<script>
+const grid = document.getElementById("grid");
+const toggle = document.getElementById("toggle");
+
+const videos = [
+  "JavaScript Full Course",
+  "CSS Grid Explained",
+  "YouTube Clone Project",
+  "Frontend Engineer Roadmap",
+  "Dark Mode UI Design",
+  "Flexbox in Depth",
+  "React Basics", 
+  "Responsive Design",
+  "Web Dev Tips",
+  "Build Real Projects"
+];
+
+videos.forEach(v=>{
+  const d=document.createElement("div");
+  d.className="video";
+  d.innerHTML=`
+    <div class="thumb"></div>
+    <div class="title">${v}</div>
+    <div class="meta">Code Channel • 1M views</div>
+  `;
+  grid.appendChild(d);
+});
+
+toggle.onclick=()=>{
+  document.body.classList.toggle("dark");
+  toggle.textContent=document.body.classList.contains("dark")?"☀️":"🌙";
+};
+</script>
+</body>
+</html>
